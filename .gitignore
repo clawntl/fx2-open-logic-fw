@@ -1,0 +1,4 @@
+build/*
+!build/fx2la.ihx
+__pycache__/
+*.pyc
