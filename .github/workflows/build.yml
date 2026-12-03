@@ -1,0 +1,70 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Same version the committed image was built and hardware-tested with.
+  SDCC_VERSION: 4.6.0
+  SDCC_SHA1: 39233f4f569dcdd35cc0731905334a937723360b
+
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Cache SDCC archive
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/sdcc.tar.bz2
+          key: sdcc-${{ env.SDCC_VERSION }}-${{ env.SDCC_SHA1 }}
+
+      - name: Install SDCC
+        run: |
+          set -euo pipefail
+          f="$HOME/sdcc.tar.bz2"
+          [ -f "$f" ] || curl -fL --retry 5 --retry-all-errors -o "$f" \
+            "https://downloads.sourceforge.net/project/sdcc/sdcc-linux-amd64/$SDCC_VERSION/sdcc-$SDCC_VERSION-amd64-unknown-linux2.5.tar.bz2"
+          echo "$SDCC_SHA1  $f" | sha1sum -c -
+          mkdir -p "$HOME/sdcc"
+          tar -xjf "$f" -C "$HOME/sdcc" --strip-components=1
+          echo "$HOME/sdcc/bin" >> "$GITHUB_PATH"
+
+      - name: Keep the committed image for comparison
+        run: cp build/fx2la.ihx "$RUNNER_TEMP/committed.ihx"
+
+      - name: Build
+        shell: pwsh
+        run: |
+          sdcc --version
+          ./build.ps1
+          exit $LASTEXITCODE
+
+      - name: Committed image matches the source
+        run: |
+          if ! diff --strip-trailing-cr "$RUNNER_TEMP/committed.ihx" build/fx2la.ihx; then
+            echo "::error::build/fx2la.ihx is stale. Rebuild with SDCC $SDCC_VERSION and commit it."
+            exit 1
+          fi
+
+      - name: Test scripts parse
+        run: python3 -m compileall -q test
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: fx2la-firmware
+          path: |
+            build/fx2la.ihx
+            build/fx2la.map
+            build/fx2la.mem
+          if-no-files-found: ignore
