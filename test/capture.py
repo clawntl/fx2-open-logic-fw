@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Capture tests. The firmware must already be loaded."""
 import sys, time, collections
 from wu import *

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Signal test. ESP32-S3 GPIO1-8 -> CH1-8, GND joined. usage: signals.py COMx
 ESP32 is driven from its ROM bootloader by register writes; its flash is not touched."""
 import sys, re

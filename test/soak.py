@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Long captures. usage: soak.py CLOCKS SECONDS REPEATS"""
 import sys, time
 from capture import *

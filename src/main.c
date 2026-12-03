@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 /* FX2LP 8-channel logic analyzer firmware.
  *
  * GPIF samples port B into EP2 (4 x 512 B, AUTOIN); the 8051 never touches

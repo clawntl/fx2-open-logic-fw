@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 /* Minimal FX2LP register map: only what this firmware uses. */
 #ifndef FX2REGS_H
 #define FX2REGS_H

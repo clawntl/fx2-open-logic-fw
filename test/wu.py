@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 import ctypes as C, winreg, struct
 from ctypes import wintypes as W
 k=C.WinDLL("kernel32",use_last_error=True); w=C.WinDLL("winusb",use_last_error=True)

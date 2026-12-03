@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Upload an Intel HEX image to FX2 RAM and wait for the firmware to appear."""
 import os, sys, time
 from wu import *

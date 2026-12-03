@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 # Builds build/fx2la.ihx. Pass -Sdcc if sdcc is not on PATH.
 param([string]$Sdcc = "sdcc")
 $ErrorActionPreference = "Stop"

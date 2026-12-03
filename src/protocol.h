@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 /* Host-visible protocol. Keep in step with PROTOCOL.md. */
 #ifndef PROTOCOL_H
 #define PROTOCOL_H
